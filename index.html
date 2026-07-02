@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2b1522">
+    <meta name="description" content="Sıla'ya sevgiyle hazırlanmış küçük ama kalpten bir anı sitesi.">
+    <title>Sıla'ya | 12.09.23</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #28131f;
+            --muted: #755d69;
+            --paper: #fff8f2;
+            --rose: #db3b68;
+            --rose-deep: #8f1d46;
+            --peach: #ffb38a;
+            --gold: #d99a37;
+            --mint: #6db7a8;
+            --line: rgba(40, 19, 31, 0.14);
+            --shadow: 0 22px 70px rgba(44, 19, 31, 0.18);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background:
+                linear-gradient(135deg, rgba(255, 248, 242, 0.98), rgba(255, 231, 223, 0.92) 46%, rgba(231, 246, 241, 0.86)),
+                var(--paper);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            letter-spacing: 0;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(143, 29, 70, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(143, 29, 70, 0.05) 1px, transparent 1px);
+            background-size: 46px 46px;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 78%);
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .site-shell {
+            overflow: hidden;
+        }
+
+        .hero {
+            position: relative;
+            display: grid;
+            min-height: clamp(760px, 92svh, 980px);
+            padding: clamp(24px, 4vw, 56px);
+            isolation: isolate;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(90deg, rgba(25, 9, 18, 0.72), rgba(55, 16, 32, 0.28) 52%, rgba(25, 9, 18, 0.42)),
+                url("./images/ilk-gun.jpeg") center / cover;
+            transform: scale(1.02);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 34%;
+            z-index: -1;
+            background: linear-gradient(to bottom, transparent, rgba(255, 248, 242, 0.98));
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            align-self: start;
+            color: #fff;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.78rem;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.54);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.88);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 9px 13px;
+            border-radius: 999px;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        .nav a:hover,
+        .nav a:focus-visible {
+            background: rgba(255, 255, 255, 0.17);
+            color: #fff;
+            outline: none;
+        }
+
+        .hero-content {
+            display: grid;
+            align-items: end;
+            grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.58fr);
+            gap: clamp(28px, 6vw, 88px);
+            width: min(1180px, 100%);
+            margin: auto auto clamp(30px, 7vh, 72px);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            margin: 0 0 18px;
+            padding: 9px 13px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.11);
+            font-weight: 800;
+            font-size: 0.84rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .spark {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--peach);
+            box-shadow: 0 0 18px rgba(255, 179, 138, 0.95);
+        }
+
+        h1 {
+            max-width: 860px;
+            margin: 0;
+            color: #fff;
+            font-size: clamp(3.15rem, 8vw, 6.8rem);
+            line-height: 1;
+            letter-spacing: 0;
+            text-wrap: balance;
+            overflow-wrap: break-word;
+        }
+
+        h1 span {
+            display: block;
+        }
+
+        .hero-copy {
+            max-width: 650px;
+            margin: 24px 0 0;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: clamp(1.04rem, 2vw, 1.35rem);
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 999px;
+            color: #fff;
+            background: var(--rose);
+            box-shadow: 0 14px 34px rgba(219, 59, 104, 0.28);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 800;
+            transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .button svg {
+            width: 18px;
+            height: 18px;
+            flex: 0 0 auto;
+        }
+
+        .button:hover,
+        .button:focus-visible {
+            transform: translateY(-2px);
+            background: var(--rose-deep);
+            box-shadow: 0 18px 44px rgba(143, 29, 70, 0.34);
+            outline: none;
+        }
+
+        .button.secondary {
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            background: rgba(255, 255, 255, 0.11);
+            box-shadow: none;
+            backdrop-filter: blur(14px);
+        }
+
+        .button.secondary:hover,
+        .button.secondary:focus-visible {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-note {
+            position: relative;
+            align-self: end;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.13);
+            color: #fff;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+        }
+
+        .hero-note img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .hero-note p {
+            margin: 14px 2px 0;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.55;
+            font-weight: 650;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            width: min(1180px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: clamp(54px, 8vw, 104px) 0;
+        }
+
+        .section-title {
+            display: grid;
+            gap: 12px;
+            max-width: 780px;
+            margin-bottom: 30px;
+        }
+
+        .section-title.center {
+            margin-inline: auto;
+            text-align: center;
+        }
+
+        .kicker {
+            color: var(--rose-deep);
+            font-size: 0.78rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            line-height: 0.98;
+            letter-spacing: 0;
+            text-wrap: balance;
+        }
+
+        .section-title p,
+        .memory-text p,
+        .timeline-card p,
+        .promise p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.75;
+            font-size: 1.02rem;
+        }
+
+        .memory-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1fr);
+            gap: clamp(24px, 5vw, 62px);
+            align-items: center;
+        }
+
+        .memory-frame {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #fff;
+        }
+
+        .memory-frame img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+        }
+
+        .memory-badge {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            color: #fff;
+            background: rgba(40, 19, 31, 0.58);
+            backdrop-filter: blur(14px);
+            font-size: 0.86rem;
+            font-weight: 850;
+        }
+
+        .memory-text {
+            display: grid;
+            gap: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .stat {
+            min-height: 116px;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.58);
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--rose-deep);
+            font-size: clamp(1.65rem, 4vw, 2.55rem);
+            line-height: 1;
+        }
+
+        .stat span {
+            display: block;
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 750;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 14px;
+        }
+
+        .photo-card {
+            position: relative;
+            min-height: 260px;
+            grid-column: span 4;
+            overflow: hidden;
+            border: 0;
+            border-radius: var(--radius);
+            background: #fff;
+            box-shadow: 0 18px 48px rgba(44, 19, 31, 0.13);
+            cursor: pointer;
+            padding: 0;
+            text-align: left;
+        }
+
+        .photo-card.wide {
+            grid-column: span 8;
+        }
+
+        .photo-card.tall {
+            grid-row: span 2;
+            min-height: 534px;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            min-height: inherit;
+            object-fit: cover;
+            transition: transform 420ms ease, filter 420ms ease;
+        }
+
+        .photo-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(25, 9, 18, 0.68), transparent 58%);
+            opacity: 0.96;
+        }
+
+        .photo-card span {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 15px;
+            z-index: 1;
+            color: #fff;
+            font-weight: 850;
+            font-size: 1.02rem;
+            line-height: 1.3;
+        }
+
+        .photo-card:hover img,
+        .photo-card:focus-visible img {
+            transform: scale(1.055);
+            filter: saturate(1.08);
+        }
+
+        .photo-card:focus-visible {
+            outline: 3px solid rgba(109, 183, 168, 0.75);
+            outline-offset: 4px;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .timeline-card {
+            min-height: 190px;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.64);
+            box-shadow: 0 16px 42px rgba(44, 19, 31, 0.08);
+        }
+
+        .timeline-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+        }
+
+        .promise-band {
+            width: min(1180px, calc(100% - 36px));
+            margin: 0 auto clamp(40px, 7vw, 84px);
+            padding: clamp(26px, 5vw, 48px);
+            border-radius: var(--radius);
+            background:
+                linear-gradient(135deg, rgba(40, 19, 31, 0.94), rgba(143, 29, 70, 0.88)),
+                url("./images/yilbasi.jpeg") center / cover;
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .promise {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .promise h2,
+        .promise p {
+            color: #fff;
+        }
+
+        .promise p {
+            max-width: 760px;
+            opacity: 0.86;
+        }
+
+        .infinity {
+            display: grid;
+            width: clamp(110px, 15vw, 170px);
+            aspect-ratio: 1;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: clamp(4rem, 9vw, 7rem);
+            line-height: 1;
+            font-family: Georgia, serif;
+        }
+
+        .infinity span {
+            transform: translateY(-0.08em);
+        }
+
+        .surprise {
+            display: grid;
+            gap: 18px;
+            justify-items: center;
+            width: min(680px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 0 0 clamp(58px, 8vw, 106px);
+            text-align: center;
+        }
+
+        .message-box {
+            min-height: 72px;
+            width: 100%;
+            padding: 18px 20px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--ink);
+            box-shadow: 0 14px 36px rgba(44, 19, 31, 0.09);
+            font-size: clamp(1.05rem, 2.8vw, 1.32rem);
+            font-weight: 820;
+            line-height: 1.45;
+        }
+
+        .surprise .button {
+            min-width: min(100%, 250px);
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: rgba(25, 9, 18, 0.82);
+            backdrop-filter: blur(12px);
+        }
+
+        .lightbox.is-open {
+            display: flex;
+        }
+
+        .lightbox figure {
+            width: min(980px, 100%);
+            margin: 0;
+        }
+
+        .lightbox img {
+            width: 100%;
+            max-height: 78svh;
+            object-fit: contain;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .lightbox figcaption {
+            margin-top: 12px;
+            color: rgba(255, 255, 255, 0.88);
+            text-align: center;
+            font-weight: 760;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+        }
+
+        .floating-heart {
+            position: fixed;
+            z-index: 40;
+            pointer-events: none;
+            animation: float-up 1400ms ease forwards;
+            font-size: 22px;
+        }
+
+        @keyframes float-up {
+            from {
+                transform: translate(-50%, 0) scale(0.82);
+                opacity: 1;
+            }
+            to {
+                transform: translate(-50%, -120px) scale(1.35);
+                opacity: 0;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 650ms ease, transform 650ms ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero-content,
+            .memory-layout,
+            .promise {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-note {
+                max-width: 360px;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card,
+            .photo-card.wide {
+                grid-column: span 6;
+            }
+
+            .photo-card.tall {
+                min-height: 430px;
+            }
+
+            .promise {
+                justify-items: start;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .hero {
+                min-height: clamp(780px, 94svh, 980px);
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .nav {
+                gap: 2px;
+                overflow-x: auto;
+                max-width: 56vw;
+            }
+
+            .nav a {
+                white-space: nowrap;
+                font-size: 0.8rem;
+                padding: 8px 10px;
+            }
+
+            h1 {
+                font-size: clamp(2.9rem, 15vw, 4.5rem);
+                line-height: 1;
+            }
+
+            .hero-copy {
+                font-size: 1rem;
+            }
+
+            .hero-actions,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .button,
+            .hero-actions .button {
+                width: 100%;
+            }
+
+            .section {
+                width: min(100% - 28px, 1180px);
+                padding: 48px 0;
+            }
+
+            .stats {
+                display: grid;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card,
+            .photo-card.wide,
+            .photo-card.tall {
+                grid-column: auto;
+                min-height: 320px;
+            }
+
+            .promise-band,
+            .surprise {
+                width: min(100% - 28px, 1180px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-shell">
+        <header class="hero">
+            <div class="topbar">
+                <div class="brand" aria-label="Sıla ve Oğuzhan">
+                    <span class="brand-mark">SO</span>
+                    <span>12.09.23</span>
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <div>
+                    <h1><span>Sıla, seni</span><span>çok</span><span>seviyorum.</span></h1>
+                    <p class="hero-copy">
+                        Bu sayfayı, birlikte yaşadığımız birkaç güzel an burada kalsın diye yaptım.
+                        Çok büyük bir şey değil belki, ama içindeki her şey benden sana.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button" href="#anilar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-13Zm3 2.25A1.75 1.75 0 1 0 10.5 7.75 1.75 1.75 0 0 0 7 7.75Zm10 9.75-4.1-5.05a1 1 0 0 0-1.56.01l-2.2 2.78-.7-.82a1 1 0 0 0-1.51 0L6 15.5v3h12v-1Z" fill="currentColor"/></svg>
+                            Anılarımıza bak
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="hero-note" aria-label="Öne çıkan anı">
+                    <img src="./images/gulusun.png" alt="Sıla'nın gülüşünden bir anı">
+                    <p>Gülüşünü görünce günüm gerçekten güzelleşiyor.</p>
+                </aside>
+            </div>
+        </header>
+
+        <main>
+            <section class="section memory-layout" id="hikaye">
+                <div class="memory-frame reveal">
+                    <img src="./images/tatil.jpeg" alt="Birlikte tatilden mutlu bir anı">
+                    <span class="memory-badge">Birlikte güzeliz</span>
+                </div>
+
+                <div class="memory-text reveal">
+                    <div class="section-title">
+                        <span class="kicker">Bizim hikayemiz</span>
+                        <h2>Seninle geçen zaman hep daha güzel.</h2>
+                    </div>
+                    <p>
+                        Seninle konuşmak, gülmek, bir yere gitmek ya da sadece yan yana durmak bile
+                        bana iyi geliyor. Bazen en küçük anlar bile sonradan dönüp bakınca en güzel
+                        anı oluyor.
+                    </p>
+                    <p>
+                        Burayı her açtığında şunu hatırla istedim: seni çok seviyorum ve hayatımda
+                        olduğun için gerçekten çok mutluyum.
+                    </p>
+                    <div class="stats" aria-label="Aşk istatistikleri">
+                        <div class="stat">
+                            <strong id="dayCount">∞</strong>
+                            <span>gündür birlikteyiz</span>
+                        </div>
+                        <div class="stat">
+                            <strong>15</strong>
+                            <span>fotoğraf burada</span>
+                        </div>
+                        <div class="stat">
+                            <strong>∞</strong>
+                            <span>sevgim sana</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="anilar">
+                <div class="section-title center reveal">
+                    <span class="kicker">Anı defterimiz</span>
+                    <h2>Bazı anlarımız burada kalsın.</h2>
+                    <p>Hepsine bakınca aynı şeyi düşünüyorum: iyi ki sen.</p>
+                </div>
+
+                <div class="gallery" aria-label="Birlikte çekilmiş fotoğraflar">
+                    <button class="photo-card wide reveal" type="button" data-src="./images/ilk-gun.jpeg" data-caption="İlk günümüz.">
+                        <img src="./images/ilk-gun.jpeg" alt="İlk gün anısı">
+                        <span>İlk günümüz.</span>
+                    </button>
+                    <button class="photo-card tall reveal" type="button" data-src="./images/en-sevdigim.jpeg" data-caption="En sevdiğim fotoğraflardan biri.">
+                        <img src="./images/en-sevdigim.jpeg" alt="En sevdiğim anılardan biri">
+                        <span>En sevdiğim fotoğraflardan biri.</span>
+                    </button>
+                    <button class="photo-card wide reveal" type="button" data-src="./images/gulusun.png" data-caption="Gülüşün.">
+                        <img src="./images/gulusun.png" alt="Sıla'nın gülüşü">
+                        <span>Gülüşün.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/ozel-gun.jpeg" data-caption="Güzel bir günümüz.">
+                        <img src="./images/ozel-gun.jpeg" alt="Özel gün anısı">
+                        <span>Güzel bir günümüz.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/kalbim-calindi.jpeg" data-caption="Bunu çok seviyorum.">
+                        <img src="./images/kalbim-calindi.jpeg" alt="Kalbim çalındı anısı">
+                        <span>Bunu çok seviyorum.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/tatil.jpeg" data-caption="Tatil.">
+                        <img src="./images/tatil.jpeg" alt="Tatil anısı">
+                        <span>Tatil.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/yilbasi.jpeg" data-caption="Yeni yıla beraber girmek.">
+                        <img src="./images/yilbasi.jpeg" alt="Yılbaşı anısı">
+                        <span>Yeni yıla beraber girmek.</span>
+                    </button>
+                    <button class="photo-card tall reveal" type="button" data-src="./images/amsterdam.png" data-caption="Amsterdam.">
+                        <img src="./images/amsterdam.png" alt="Amsterdam anısı">
+                        <span>Amsterdam.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/viyana.png" data-caption="Viyana.">
+                        <img src="./images/viyana.png" alt="Viyana anısı">
+                        <span>Viyana.</span>
+                    </button>
+                    <button class="photo-card wide reveal" type="button" data-src="./images/salzburg.png" data-caption="Salzburg.">
+                        <img src="./images/salzburg.png" alt="Salzburg anısı">
+                        <span>Salzburg.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/dugun.png" data-caption="Düğün.">
+                        <img src="./images/dugun.png" alt="Düğün anısı">
+                        <span>Düğün.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/others/askerden-once.jpeg" data-caption="Askerden önce.">
+                        <img src="./images/others/askerden-once.jpeg" alt="Askerden önce anısı">
+                        <span>Askerden önce.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/others/boztepe.png" data-caption="Boztepe.">
+                        <img src="./images/others/boztepe.png" alt="Boztepe anısı">
+                        <span>Boztepe.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/others/karadeniz.png" data-caption="Karadeniz.">
+                        <img src="./images/others/karadeniz.png" alt="Karadeniz anısı">
+                        <span>Karadeniz.</span>
+                    </button>
+                    <button class="photo-card reveal" type="button" data-src="./images/others/selale.png" data-caption="Şelale.">
+                        <img src="./images/others/selale.png" alt="Şelale anısı">
+                        <span>Şelale.</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title center reveal">
+                    <span class="kicker">Küçük notlar</span>
+                    <h2>Sana içimden gelen birkaç şey.</h2>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-card reveal">
+                        <h3>Gülüşün</h3>
+                        <p>Bir anda içimi hafifletiyor. Bazen sadece güldüğünü görmek bile yetiyor.</p>
+                    </article>
+                    <article class="timeline-card reveal">
+                        <h3>Sesin</h3>
+                        <p>Günün nasıl geçerse geçsin, seni duymak bana iyi geliyor.</p>
+                    </article>
+                    <article class="timeline-card reveal">
+                        <h3>Biz</h3>
+                        <p>Bazen çok eğleniyoruz, bazen sadece duruyoruz. Sen yanımdayken ikisi de güzel.</p>
+                    </article>
+                    <article class="timeline-card reveal">
+                        <h3>Yanımda oluşun</h3>
+                        <p>Her şeyi çözmek zorunda değilsin. Varlığın bile bana güç veriyor.</p>
+                    </article>
+                    <article class="timeline-card reveal">
+                        <h3>Bakışın</h3>
+                        <p>Bazen tek bir bakışınla ne hissettiğimi anlıyorsun. En çok bunu seviyorum.</p>
+                    </article>
+                    <article class="timeline-card reveal">
+                        <h3>Seninle gelecek</h3>
+                        <p>Daha gideceğimiz çok yer, güleceğimiz çok an ve anlatacağımız çok hikaye var.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="promise-band reveal">
+                <div class="promise">
+                    <div>
+                        <span class="kicker">Sana notum</span>
+                        <h2>Bu sayfa küçük, ama hissettiklerim değil.</h2>
+                        <p>
+                            Buraya her şeyi sığdıramam. Ama şunu sığdırabilirim:
+                            seni seviyorum, yanında olmayı seviyorum.
+                        </p>
+                    </div>
+                    <div class="infinity" aria-label="Sonsuzluk"><span>∞</span></div>
+                </div>
+            </section>
+
+            <section class="surprise" aria-label="Sürpriz mesaj">
+                <div class="section-title center reveal">
+                    <span class="kicker">Sana özel</span>
+                    <h2>Bir not daha.</h2>
+                </div>
+                <div class="message-box reveal" id="loveMessage">Burada sana küçük bir not var.</div>
+                <button class="button reveal" id="messageButton" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" fill="currentColor"/></svg>
+                    Notu göster
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Fotoğraf önizleme">
+        <button class="close-lightbox" id="closeLightbox" type="button" aria-label="Kapat">×</button>
+        <figure>
+            <img id="lightboxImage" src="" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+    </div>
+
+    <script>
+        const startDate = new Date("2023-09-12T00:00:00+03:00");
+        const dayCount = document.querySelector("#dayCount");
+        const messageButton = document.querySelector("#messageButton");
+        const heroSurprise = document.querySelector("#heroSurprise");
+        const loveMessage = document.querySelector("#loveMessage");
+        const lightbox = document.querySelector("#lightbox");
+        const lightboxImage = document.querySelector("#lightboxImage");
+        const lightboxCaption = document.querySelector("#lightboxCaption");
+        const closeLightbox = document.querySelector("#closeLightbox");
+
+        const messages = [
+            "Sıla, iyi ki varsın.",
+            "Seninle geçirdiğim zaman bana gerçekten iyi geliyor.",
+            "Gülüşünü çok seviyorum.",
+            "Yanımda olduğunda her şey biraz daha kolay geliyor.",
+            "Seni çok seviyorum. Bunu burada da dursun istedim.",
+            "Seninle aynı anda gülmek, en sevdiğim şeylerden biri.",
+            "Bazen seni izlerken içimden sadece iyi ki diyorum.",
+            "Elini tuttuğumda dünya biraz daha sakin geliyor.",
+            "Sen benim günümün en güzel yerine denk geliyorsun.",
+            "Birlikte kurduğumuz küçük anıları çok seviyorum.",
+            "Yanında kendim gibi olabilmeyi seviyorum.",
+            "Seni sevmek bana çok doğal geliyor.",
+            "Gelecekte dönüp bakacağımız daha çok fotoğrafımız olsun istiyorum.",
+            "Seninle her şey daha anlamlı, daha sıcak ve daha biz gibi."
+        ];
+
+        function updateDayCount() {
+            const now = new Date();
+            const diff = now - startDate;
+            const days = Math.max(0, Math.floor(diff / 86400000));
+            dayCount.textContent = new Intl.NumberFormat("tr-TR").format(days);
+        }
+
+        function burstConfetti() {
+            if (!window.confetti) return;
+
+            confetti({
+                particleCount: 80,
+                spread: 75,
+                origin: { y: 0.72 },
+                colors: ["#db3b68", "#ffb38a", "#6db7a8", "#d99a37", "#ffffff"]
+            });
+        }
+
+        function floatHeart(x, y) {
+            const heart = document.createElement("span");
+            heart.className = "floating-heart";
+            heart.textContent = "♥";
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.color = Math.random() > 0.5 ? "#db3b68" : "#d99a37";
+            document.body.appendChild(heart);
+            window.setTimeout(() => heart.remove(), 1500);
+        }
+
+        function showLoveMessage(event) {
+            const nextMessage = messages[Math.floor(Math.random() * messages.length)];
+            loveMessage.textContent = nextMessage;
+            burstConfetti();
+
+            const rect = event.currentTarget.getBoundingClientRect();
+            floatHeart(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+
+        function openLightbox(button) {
+            const src = button.dataset.src;
+            const caption = button.dataset.caption;
+            lightboxImage.src = src;
+            lightboxImage.alt = caption;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add("is-open");
+            document.body.style.overflow = "hidden";
+            closeLightbox.focus();
+        }
+
+        function hideLightbox() {
+            lightbox.classList.remove("is-open");
+            document.body.style.overflow = "";
+            lightboxImage.src = "";
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.18 });
+
+        document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+        document.querySelectorAll(".photo-card").forEach((button) => {
+            button.addEventListener("click", () => openLightbox(button));
+        });
+
+        messageButton.addEventListener("click", showLoveMessage);
+        heroSurprise.addEventListener("click", showLoveMessage);
+        closeLightbox.addEventListener("click", hideLightbox);
+        lightbox.addEventListener("click", (event) => {
+            if (event.target === lightbox) hideLightbox();
+        });
+        window.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+                hideLightbox();
+            }
+        });
+
+        updateDayCount();
+    </script>
+</body>
+</html>
